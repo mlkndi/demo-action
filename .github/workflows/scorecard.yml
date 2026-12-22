@@ -1,0 +1,10 @@
+name: scorecard
+on: workflow_dispatch
+jobs:
+  after:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Scorecard after
+        env:
+          GITHUB_AUTH_TOKEN: ${{ github.token }}
+        run: docker run --rm -e GITHUB_AUTH_TOKEN ghcr.io/ossf/scorecard:latest --repo=github.com/mlkndi/demo-victim --checks=Pinned-Dependencies --show-details
